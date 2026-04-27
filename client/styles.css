@@ -1,0 +1,289 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Bahá'í Sacred Texts — Design System
+   Aesthetic: Sacred Library — warm, reverent, scholarly
+   ══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  /* Sacred palette */
+  --sacred-ivory: #faf8f4;
+  --sacred-parchment: #f3efe8;
+  --sacred-warm-gray: #e8e2d9;
+  --sacred-burgundy: #6b2c3e;
+  --sacred-burgundy-light: #8a3c52;
+  --sacred-gold: #b8860b;
+  --sacred-gold-muted: #c9a84c;
+  --sacred-ink: #2c2418;
+  --sacred-ink-light: #5c5347;
+  --sacred-ink-faint: #9c9488;
+  --sacred-green: #2d5016;
+  --sacred-border: #ddd6cb;
+
+  /* Override ugly-app variables */
+  --app-main: var(--sacred-ivory);
+  --app-surface: #fff;
+  --app-foreground: var(--sacred-ink);
+  --app-foreground-50: var(--sacred-ink-faint);
+  --app-primary: var(--sacred-burgundy);
+  --app-border: var(--sacred-border);
+  --app-secondary: var(--sacred-parchment);
+  --app-error: #9b2c2c;
+}
+
+/* ── Typography ──────────────────────────────────────────────────── */
+
+body {
+  font-family: 'Source Sans 3', Georgia, 'Times New Roman', serif;
+  color: var(--sacred-ink);
+  background: var(--sacred-ivory);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6,
+[class*="Header"] h1 {
+  font-family: 'Cormorant Garamond', 'Georgia', serif !important;
+  font-weight: 600 !important;
+  color: var(--sacred-ink) !important;
+  letter-spacing: -0.01em;
+}
+
+/* ── Subtle parchment texture ────────────────────────────────────── */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(184, 134, 11, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(107, 44, 62, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Feedback button: top-right, subtle icon ─────────────────────── */
+
+.feedback-override [data-id="feedback-button"] {
+  position: fixed !important;
+  top: 14px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  left: auto !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  border-radius: 50% !important;
+  opacity: 0.25;
+  background: var(--sacred-ink) !important;
+  z-index: 200 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: opacity 0.3s ease !important;
+}
+.feedback-override [data-id="feedback-button"]:hover {
+  opacity: 0.6;
+}
+.feedback-override [data-id="feedback-button"]::before {
+  content: "?";
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--sacred-ivory);
+}
+
+/* ── Navigation bar ──────────────────────────────────────────────── */
+
+nav {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  border-top: 1px solid var(--sacred-border) !important;
+}
+
+nav button {
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+nav button span {
+  margin-top: 1px;
+}
+
+/* ── Search input ────────────────────────────────────────────────── */
+
+input[data-id="search-input"],
+input[type="text"] {
+  font-family: 'Source Sans 3', sans-serif !important;
+  background: var(--sacred-parchment) !important;
+  border: 1px solid var(--sacred-border) !important;
+  border-radius: 6px !important;
+  padding: 11px 16px !important;
+  font-size: 14px !important;
+  color: var(--sacred-ink) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[data-id="search-input"]:focus,
+input[type="text"]:focus {
+  border-color: var(--sacred-gold-muted) !important;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1) !important;
+  outline: none !important;
+  background: #fff !important;
+}
+
+input::placeholder {
+  color: var(--sacred-ink-faint) !important;
+  font-style: italic;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+
+button[class*="Button"],
+button[data-id*="nav"] {
+  font-family: 'Source Sans 3', sans-serif !important;
+}
+
+/* Primary buttons */
+button[style*="background: var(--app-primary)"],
+button[style*="background:var(--app-primary)"] {
+  background: var(--sacred-burgundy) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  transition: background 0.2s ease;
+}
+
+button[style*="background: var(--app-primary)"]:hover {
+  background: var(--sacred-burgundy-light) !important;
+}
+
+/* ── Cards and panels ────────────────────────────────────────────── */
+
+[style*="borderRadius: 12"] {
+  border-radius: 8px !important;
+  border: 1px solid var(--sacred-border);
+  background: #fff;
+}
+
+/* ── Chat view ───────────────────────────────────────────────────── */
+
+[data-id="chat-container"] {
+  background: var(--sacred-ivory);
+}
+
+[data-testid="conversation-scroll-container"] {
+  background: var(--sacred-ivory);
+}
+
+/* Chat message bubbles */
+[data-testid="message-list-inner"] > div {
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+textarea {
+  font-family: 'Source Sans 3', sans-serif !important;
+  background: var(--sacred-parchment) !important;
+  border: 1px solid var(--sacred-border) !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  color: var(--sacred-ink) !important;
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+  border-color: var(--sacred-gold-muted) !important;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1) !important;
+  outline: none !important;
+  background: #fff !important;
+}
+
+/* ── Page headers ────────────────────────────────────────────────── */
+
+h1 {
+  font-size: 1.75rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px;
+  padding-left: 4px;
+}
+
+/* ── Scrollbar styling ───────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sacred-warm-gray);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sacred-ink-faint);
+}
+
+/* ── Markdown viewer styling ─────────────────────────────────────── */
+
+[class*="MdastViewer"],
+[class*="markdown"] {
+  font-family: 'Source Sans 3', Georgia, serif !important;
+  line-height: 1.8 !important;
+}
+
+blockquote {
+  border-left: 3px solid var(--sacred-gold-muted) !important;
+  padding-left: 20px !important;
+  margin: 20px 0 !important;
+  color: var(--sacred-ink-light) !important;
+  font-style: italic;
+}
+
+/* ── Loading state ───────────────────────────────────────────────── */
+
+@keyframes sacred-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ── Selection color ─────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(184, 134, 11, 0.2);
+  color: var(--sacred-ink);
+}
+
+/* ── Page transitions ────────────────────────────────────────────── */
+
+@keyframes sacred-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Settings group ──────────────────────────────────────────────── */
+
+label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  color: var(--sacred-ink);
+}
+
+select {
+  font-family: 'Source Sans 3', sans-serif;
+  padding: 6px 10px;
+  border: 1px solid var(--sacred-border);
+  border-radius: 4px;
+  background: var(--sacred-parchment);
+  color: var(--sacred-ink);
+  font-size: 13px;
+}

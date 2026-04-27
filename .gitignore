@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+.env
+local/
+logs/
+coverage/
+test-results/
+tests/e2e/.auth/
+bots/feedback/active/*/.env
+bots/feedback/retired/*/.envdata/
+data/bahai/raw/
+.ugly-studio/
+.tmp/

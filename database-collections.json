@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-04-22T22:24:49.026Z",
+  "source": "shared/collections.ts",
+  "collections": {
+    "user": {
+      "name": "user",
+      "schema": {
+        "fields": {
+          "email": {
+            "type": "string",
+            "required": false
+          },
+          "phone": {
+            "type": "string",
+            "required": false
+          }
+        }
+      },
+      "meta": {
+        "cache": true,
+        "trackable": false,
+        "public": false,
+        "cascadeFrom": null
+      }
+    },
+    "bahaiTextBookmark": {
+      "name": "bahaiTextBookmark",
+      "schema": {
+        "fields": {
+          "author": {
+            "type": "string",
+            "required": true
+          },
+          "charEnd": {
+            "type": "number",
+            "required": true
+          },
+          "charStart": {
+            "type": "number",
+            "required": true
+          },
+          "fileId": {
+            "type": "string",
+            "required": true
+          },
+          "fileTitle": {
+            "type": "string",
+            "required": true
+          },
+          "note": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "userPrivateId": {
+            "type": "string",
+            "required": true
+          }
+        }
+      },
+      "meta": {
+        "cache": false,
+        "trackable": true,
+        "public": false,
+        "cascadeFrom": null,
+        "trackKeys": [
+          "userPrivateId"
+        ]
+      }
+    },
+    "bahaiFastAlarmSettings": {
+      "name": "bahaiFastAlarmSettings",
+      "schema": {
+        "fields": {
+          "dailyPrayerType": {
+            "type": "enum",
+            "values": [
+              "none",
+              "short",
+              "medium",
+              "long"
+            ],
+            "required": true
+          },
+          "enabled": {
+            "type": "boolean",
+            "required": true
+          },
+          "longPrayerTime": {
+            "type": "string",
+            "required": true
+          },
+          "mediumPrayerTime1": {
+            "type": "string",
+            "required": true
+          },
+          "mediumPrayerTime2": {
+            "type": "string",
+            "required": true
+          },
+          "mediumPrayerTime3": {
+            "type": "string",
+            "required": true
+          },
+          "minutesBeforeSunrise": {
+            "type": "number",
+            "required": true
+          },
+          "minutesBeforeSunset": {
+            "type": "number",
+            "required": true
+          },
+          "shortPrayerTime": {
+            "type": "string",
+            "required": true
+          },
+          "sunriseEnabled": {
+            "type": "boolean",
+            "required": true
+          },
+          "sunsetEnabled": {
+            "type": "boolean",
+            "required": true
+          },
+          "userPrivateId": {
+            "type": "string",
+            "required": true
+          }
+        }
+      },
+      "meta": {
+        "cache": false,
+        "trackable": false,
+        "public": false,
+        "cascadeFrom": null
+      }
+    },
+    "file": {
+      "name": "file",
+      "schema": {
+        "fields": {
+          "bookMetadata": {
+            "type": "object",
+            "fields": {
+              "authorId": {
+                "type": "string",
+                "required": true
+              },
+              "bookId": {
+                "type": "string",
+                "required": true
+              },
+              "category": {
+                "type": "string",
+                "required": true
+              },
+              "embeddingStatus": {
+                "type": "string",
+                "required": false
+              },
+              "source": {
+                "type": "string",
+                "required": true
+              }
+            },
+            "required": false
+          },
+          "communityOwnerIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "required": true
+            },
+            "required": false
+          },
+          "lang": {
+            "type": "string",
+            "required": false
+          },
+          "markdown": {
+            "type": "string",
+            "required": false
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "required": true
+            },
+            "required": false
+          },
+          "text": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "type": {
+            "type": "string",
+            "required": true
+          },
+          "userId": {
+            "type": "string",
+            "required": true
+          }
+        }
+      },
+      "meta": {
+        "cache": true,
+        "trackable": true,
+        "public": true,
+        "cascadeFrom": null
+      }
+    },
+    "fileFragment": {
+      "name": "fileFragment",
+      "schema": {
+        "fields": {
+          "charEnd": {
+            "type": "number",
+            "required": true
+          },
+          "charStart": {
+            "type": "number",
+            "required": true
+          },
+          "chunkIndex": {
+            "type": "number",
+            "required": true
+          },
+          "embedding": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "required": true
+            },
+            "required": false
+          },
+          "fileId": {
+            "type": "string",
+            "required": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "required": true
+            },
+            "required": false
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          }
+        }
+      },
+      "meta": {
+        "cache": false,
+        "trackable": false,
+        "public": true,
+        "cascadeFrom": "file"
+      }
+    }
+  }
+}
