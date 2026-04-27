@@ -44,19 +44,23 @@ function SmoothAnimatedTab<K extends string>({
   }, [opacityAnim]);
 
   useEffect(() => {
+    const target = isSelected ? 1 : 0;
+
     if (DEBUG_ANIM) {
-      const target = isSelected ? 1 : 0;
       console.log(`[tab-anim] start: tab=${tab.id} isSelected=${isSelected} opacity ${opacityAnim.current.toFixed(3)} → ${target}`);
     }
-    void opacityAnim.start(isSelected ? 1 : 0, {
-      duration: 250,
-      easing: easingFunctions.easeInOut,
-      onUpdate: (v) => {
-        if (DEBUG_ANIM) console.log(`[tab-anim] frame: tab=${tab.id} opacity=${v.toFixed(3)}`);
-      },
-      onRest: () => {
-        if (DEBUG_ANIM) console.log(`[tab-anim] rest: tab=${tab.id} opacity=${opacityAnim.current.toFixed(3)}`);
-      },
+
+    void opacityAnim.set(target === 0 ? 1 : 0).then(() => {
+      void opacityAnim.start(target, {
+        duration: 250,
+        easing: easingFunctions.easeInOut,
+        onUpdate: (v) => {
+          if (DEBUG_ANIM) console.log(`[tab-anim] frame: tab=${tab.id} opacity=${v.toFixed(3)}`);
+        },
+        onRest: () => {
+          if (DEBUG_ANIM) console.log(`[tab-anim] rest: tab=${tab.id} opacity=${opacityAnim.current.toFixed(3)}`);
+        },
+      });
     });
   }, [isSelected, selectedTab, tab.id, opacityAnim]);
 
