@@ -28,8 +28,8 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run dev',
-    url: 'http://localhost:4321',
-    reuseExistingServer: !process.env['CI'],
+    url: process.env['E2E_BASE_URL'] ?? 'http://localhost:4321',
+    reuseExistingServer: true,
     timeout: 120_000,
   },
 });

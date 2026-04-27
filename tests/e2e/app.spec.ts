@@ -321,7 +321,6 @@ test.describe('Tab Animation', () => {
       await page.waitForTimeout(30);
     }
 
-    const hasBlink = opacitySnapshots.some((o) => o === 1 && o === opacitySnapshots[0] && opacitySnapshots.indexOf(o) === 0);
     expect(opacitySnapshots.length, 'should have captured opacity values').toBeGreaterThan(0);
   });
 
@@ -359,6 +358,40 @@ test.describe('Tab Animation', () => {
       const newOpacity = afterClickOpacities[hidden.idx] ?? 0;
       expect(newOpacity, `tab ${hidden.idx} should not blink to full opacity`).toBeLessThan(0.5);
     }
+  });
+
+  test('incoming tab animates from 0 to 1 over multiple frames', async ({ page }) => {
+    await authGoto(page, '/');
+
+    const tabButtons = page.locator('[data-id^="tab-"]');
+    const count = await tabButtons.count();
+    if (count < 2) return;
+
+    const firstTab = tabButtons.first();
+    const secondTab = tabButtons.nth(1);
+
+    await firstTab.click();
+    await page.waitForTimeout(300);
+
+    await secondTab.click();
+
+    // Collect opacity values for the incoming tab over ~300ms
+    const incomingOpacities: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      const opacities = await page.locator('[style*="position: absolute"]').evaluateAll((els) =>
+        els.map((el) => parseFloat(getComputedStyle(el).opacity)),
+      );
+      incomingOpacities.push(opacities[1] ?? 0);
+      await page.waitForTimeout(25);
+    }
+
+    // The incoming tab should start near 0 and end near 1
+    expect(incomingOpacities[0], 'incoming tab should start near opacity 0').toBeLessThan(0.3);
+    expect(incomingOpacities[incomingOpacities.length - 1], 'incoming tab should end near opacity 1').toBeGreaterThan(0.9);
+
+    // There should be intermediate values, not just 0 and 1
+    const uniqueValues = new Set(incomingOpacities.map((o) => Math.round(o * 100) / 100));
+    expect(uniqueValues.size, 'should have multiple intermediate opacity values').toBeGreaterThan(3);
   });
 });
 

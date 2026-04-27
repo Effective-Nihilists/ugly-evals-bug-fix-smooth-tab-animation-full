@@ -20,9 +20,18 @@ function SmoothAnimatedTab<K extends string>({
   selectedTab: K;
 }) {
   const isSelected = tab.id === selectedTab;
-  const opacityAnim = useAnimatedValue(isSelected ? 1 : 0);
+  const hasBeenSelectedBefore = useRef(false);
+  const opacityAnim = useAnimatedValue(hasBeenSelectedBefore.current ? (isSelected ? 1 : 0) : 0);
   const elRef = useRef<HTMLDivElement | null>(null);
   const boundRef = useRef(false);
+
+  // After the first render where this tab is selected, mark it so future
+  // selections start from the animated value rather than jumping to 1.
+  useEffect(() => {
+    if (isSelected) {
+      hasBeenSelectedBefore.current = true;
+    }
+  }, [isSelected]);
 
   useLayoutEffect(() => {
     const el = elRef.current;
