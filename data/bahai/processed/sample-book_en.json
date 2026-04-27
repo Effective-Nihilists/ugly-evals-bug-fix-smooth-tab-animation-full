@@ -1,0 +1,16 @@
+{
+  "_id": "markdown_bahai-sample-book-en",
+  "type": "markdown",
+  "title": "Sample Book (stub)",
+  "text": "## 1\n\nThis is a tiny placeholder passage used only to exercise the seed migration. Production data is replaced at deploy time.\n\n## 2\n\nSecond paragraph for chunking variety.",
+  "markdown": "# Sample\n\nTiny placeholder.",
+  "tags": ["book", "bahai"],
+  "lang": "en",
+  "userId": "system",
+  "communityOwnerIds": [],
+  "public": true,
+  "indexable": true,
+  "bookMetadata": null,
+  "verificationStatus": "verified",
+  "version": 1
+}

@@ -1,0 +1,10 @@
+tests/e2e/app.spec.ts
+tests/tunnel-disconnect.test.ts
+tests/unit/server/aiChat.test.ts
+tests/unit/server/fileSearch.test.ts
+tests/unit/shared/api.test.ts
+tests/unit/shared/bahai/BahaiCalendar.test.ts
+tests/unit/shared/bahai/BahaiFast.test.ts
+tests/unit/shared/bahai/BahaiText.test.ts
+tests/unit/shared/bahai/SunCalc.test.ts
+tests/unit/shared/utils.test.ts

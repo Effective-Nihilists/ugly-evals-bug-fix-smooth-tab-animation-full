@@ -1,0 +1,16 @@
+{
+  "_id": "markdown_bahai-sample-prayer-en",
+  "type": "markdown",
+  "title": "Sample Prayer (stub)",
+  "text": "A short placeholder prayer for migration testing.",
+  "markdown": "A short placeholder prayer for migration testing.",
+  "tags": ["prayer", "bahai"],
+  "lang": "en",
+  "userId": "system",
+  "communityOwnerIds": [],
+  "public": true,
+  "indexable": true,
+  "bookMetadata": null,
+  "verificationStatus": "verified",
+  "version": 1
+}
