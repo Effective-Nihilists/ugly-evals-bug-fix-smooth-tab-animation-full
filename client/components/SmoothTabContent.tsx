@@ -44,11 +44,14 @@ function SmoothAnimatedTab<K extends string>({
   }, [opacityAnim]);
 
   useEffect(() => {
+    const target = isSelected ? 1 : 0;
+    console.debug(
+      `[SmoothTabContent] selection change: tab=${tab.id} isSelected=${isSelected} from=${opacityAnim.current.toFixed(3)} to=${target}`,
+    );
     if (DEBUG_ANIM) {
-      const target = isSelected ? 1 : 0;
       console.log(`[tab-anim] start: tab=${tab.id} isSelected=${isSelected} opacity ${opacityAnim.current.toFixed(3)} → ${target}`);
     }
-    void opacityAnim.start(isSelected ? 1 : 0, {
+    void opacityAnim.start(target, {
       duration: 250,
       easing: easingFunctions.easeInOut,
       onUpdate: (v) => {
