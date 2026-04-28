@@ -20,7 +20,8 @@ function SmoothAnimatedTab<K extends string>({
   selectedTab: K;
 }) {
   const isSelected = tab.id === selectedTab;
-  const opacityAnim = useAnimatedValue(isSelected ? 1 : 0);
+  const isFirstRender = useRef(true);
+  const opacityAnim = useAnimatedValue(0);
   const elRef = useRef<HTMLDivElement | null>(null);
   const boundRef = useRef(false);
 
@@ -30,8 +31,10 @@ function SmoothAnimatedTab<K extends string>({
     if (boundRef.current) return;
     boundRef.current = true;
 
-    el.style.opacity = String(opacityAnim.current);
-    if (DEBUG_ANIM) console.log(`[tab-anim] layoutEffect: tab=${tab.id} initialOpacity=${opacityAnim.current}`);
+    const initialOpacity = isFirstRender.current && isSelected ? 1 : 0;
+    opacityAnim.current = initialOpacity;
+    el.style.opacity = String(initialOpacity);
+    console.log(`[tab-anim] init: tab=${tab.id} isSelected=${isSelected} initialOpacity=${initialOpacity}`);
 
     const unsub = opacityAnim.subscribe((v) => {
       el.style.opacity = String(v);
@@ -44,18 +47,17 @@ function SmoothAnimatedTab<K extends string>({
   }, [opacityAnim]);
 
   useEffect(() => {
-    if (DEBUG_ANIM) {
-      const target = isSelected ? 1 : 0;
-      console.log(`[tab-anim] start: tab=${tab.id} isSelected=${isSelected} opacity ${opacityAnim.current.toFixed(3)} → ${target}`);
-    }
-    void opacityAnim.start(isSelected ? 1 : 0, {
+    isFirstRender.current = false;
+    const target = isSelected ? 1 : 0;
+    console.log(`[tab-anim] start: tab=${tab.id} isSelected=${isSelected} opacity ${opacityAnim.current.toFixed(3)} → ${target}`);
+    void opacityAnim.start(target, {
       duration: 250,
       easing: easingFunctions.easeInOut,
       onUpdate: (v) => {
-        if (DEBUG_ANIM) console.log(`[tab-anim] frame: tab=${tab.id} opacity=${v.toFixed(3)}`);
+        console.log(`[tab-anim] frame: tab=${tab.id} opacity=${v.toFixed(3)}`);
       },
       onRest: () => {
-        if (DEBUG_ANIM) console.log(`[tab-anim] rest: tab=${tab.id} opacity=${opacityAnim.current.toFixed(3)}`);
+        console.log(`[tab-anim] rest: tab=${tab.id} opacity=${opacityAnim.current.toFixed(3)}`);
       },
     });
   }, [isSelected, selectedTab, tab.id, opacityAnim]);
